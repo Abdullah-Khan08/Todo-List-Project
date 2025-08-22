@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-success text-white text-center">
+                    <h4 class="mb-0">➕ Add New Task</h4>
+                </div>
+                <div class="card-body bg-light">
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <!-- Task Name -->
+                        <div class="mb-3">
+                            {{ form.taskname.label_tag }}
+                            {{ form.taskname }}
+                        </div>
+
+                        <!-- Due Date -->
+                        <div class="mb-3">
+                            {{ form.duedate.label_tag }}
+                            {{ form.duedate }}
+                        </div>
+
+                        <!-- Priority -->
+                        <div class="mb-3">
+                            {{ form.priority.label_tag }}
+                            <div class="form-check">
+                                {% for radio in form.priority %}
+                                    <div class="form-check">
+                                        {{ radio.tag }} {{ radio.choice_label }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'view_task' %}" class="btn btn-secondary">❌ Cancel</a>
+                            <button type="submit" class="btn btn-primary">💾 Save Task</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

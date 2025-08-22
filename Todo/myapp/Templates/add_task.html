@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Add New Task</h2>
+
+    <form method="POST" class="border p-4 rounded shadow bg-light">
+        {% csrf_token %}
+
+        <!-- Task Name -->
+        <div class="mb-3">
+            <label for="id_taskname" class="form-label">Task Name</label>
+            {{ form.taskname }}
+        </div>
+
+        <!-- Due Date -->
+        <div class="mb-3">
+            <label for="id_duedate" class="form-label">Due Date</label>
+            {{ form.duedate }}
+        </div>
+
+        <!-- Priority -->
+        <div class="mb-3">
+            <label class="form-label">Priority</label>
+            <div>
+                {% for radio in form.priority %}
+                <div class="form-check form-check-inline">
+                    {{ radio.tag }}
+                    <label class="form-check-label">{{ radio.choice_label }}</label>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">Save</button>
+            <a href="{% url 'index' %}" class="btn btn-danger">Cancel</a>
+            <a href="{% url 'view_task' %}" class="btn btn-secondary" >View Task </a>
+            <button type="reset" class="btn btn-warning">Reset</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
